@@ -5,6 +5,11 @@ services:
     environment:
       APP_HOST: mrfyda-maki_app_1
       APP_PORT: 8990
+      # E-readers and OPDS apps cannot complete Umbrel's browser login, so the
+      # token-addressed API paths skip the gateway. Both carry the OPDS token in
+      # the URL or in an x-auth-user header, so the token is the credential; the
+      # rest of the app stays behind Umbrel's authentication.
+      PROXY_AUTH_WHITELIST: "/api/v1/opds/*,/api/v1/kosync/*"
 
   app:
     image: ghcr.io/orbitmpgh/maki:latest@sha256:a1107dd424cd6a1e0eb13711a214e4cb9d6d042b9a106bb2749891541ff144fa

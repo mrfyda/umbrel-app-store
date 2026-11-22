@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-maki
 category: media
 name: Maki
-version: "0.35.0a"
+version: "0.35.0b"
 tagline: Track manga series and collect chapters
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-maki/icon.svg
 port: 8990
@@ -26,9 +26,11 @@ repo: https://github.com/OrbitMPGH/Maki
 support: https://github.com/OrbitMPGH/Maki/issues
 gallery: []
 releaseNotes: >-
-  Packaging update for Maki v0.35.0. Connects Transmission and Prowlarr through
-  umbrelOS, shares Umbrel's Downloads storage, and documents the FlareSolverr
-  endpoint provided by Prowlarr.
+  Packaging update for Maki v0.35.0. E-readers and OPDS apps can now reach Maki's
+  OPDS catalogue and KOReader progress sync without Umbrel's browser login, so
+  KOReader on a reMarkable can browse and download chapters directly. Those two
+  paths are addressed by Maki's own OPDS token, which stays the credential; the
+  rest of the app remains behind Umbrel's authentication.
 dependencies:
   - transmission
   - prowlarr
