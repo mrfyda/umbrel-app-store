@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-karaoke-eternal
 category: media
 name: Karaoke Eternal
-version: "2.0.2c"
+version: "2.1.0"
 tagline: Host karaoke parties where everyone queues songs from their phone
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-karaoke-eternal/icon.svg
 port: 8090
@@ -60,34 +60,11 @@ repo: https://github.com/bhj/KaraokeEternal
 support: https://github.com/bhj/KaraokeEternal/issues
 gallery: []
 releaseNotes: >-
-  2.0.2c is packaging-only. It updates the icon URL to the committed SVG so
-  Umbrel no longer requests the deleted PNG. Upstream is still 2.0.2.
-
-
-  2.0.2a turned Lazytainer's open-connection check back on, and that turns out
-  to have been necessary but not sufficient — the check was running and still
-  seeing nothing. Karaoke Eternal's server binds IPv6 only: Node's listen()
-  with no host argument takes "::", and the app has no setting to change it, so
-  every connection lands in the kernel's IPv6 socket table while Lazytainer,
-  deliberately configured not to read that table, went on reporting "0 active
-  clients". Measured with three browser-equivalent connections held open on
-  port 8080, it saw none of them.
-
-
-  So the original risk was still live. A room of phones sitting quietly between
-  songs generates almost no traffic, and with nothing holding the app up but
-  packet counting it could still have been stopped underneath the party.
-
-
-  The fix takes IPv6 away from the network namespace the sidecar and the app
-  share. Node tries IPv6 first and falls back to IPv4 when that bind fails, so
-  its sockets move into the table Lazytainer already reads, and connected
-  guests now genuinely hold the app up. Nothing about how you reach the app
-  changes — it was always served over IPv4.
-
-
-  VERBOSE is still on if you want to watch it work: with a single tab open the
-  log should now say "1 active clients" where it used to say 0.
+  Upstream 2.1.0 adds song provider support, pitch shifting, and ReplayGain
+  analysis for tracks without ReplayGain tags. Media scans now skip files
+  that have not changed. The release also fixes a preference-validation
+  privilege escalation and queue corruption when files disappear during an
+  active scan.
 dependencies: []
 path: ""
 defaultUsername: ""

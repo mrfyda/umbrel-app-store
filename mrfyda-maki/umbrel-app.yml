@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-maki
 category: media
 name: Maki
-version: "0.35.0b"
+version: "0.38.0"
 tagline: Track manga series and collect chapters
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-maki/icon.svg
 port: 8990
@@ -26,11 +26,12 @@ repo: https://github.com/OrbitMPGH/Maki
 support: https://github.com/OrbitMPGH/Maki/issues
 gallery: []
 releaseNotes: >-
-  Packaging update for Maki v0.35.0. E-readers and OPDS apps can now reach Maki's
-  OPDS catalogue and KOReader progress sync without Umbrel's browser login, so
-  KOReader on a reMarkable can browse and download chapters directly. Those two
-  paths are addressed by Maki's own OPDS token, which stays the credential; the
-  rest of the app remains behind Umbrel's authentication.
+  Upstream 0.38.0 redesigns Discover and its recommendations, adds word-based
+  series ratings, source-specific proxies, and a sharper Maki 2x HQ upscaling
+  model. It can reconcile chapters that one source lists in parts and another
+  lists whole; on upgrade it checks existing series, moves folded part files
+  to the recycle bin, and carries over reading position, bookmarks, and notes.
+  MangaBaka ratings sent before this release may need to be rated again.
 dependencies:
   - transmission
   - prowlarr

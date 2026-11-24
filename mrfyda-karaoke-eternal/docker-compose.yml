@@ -119,7 +119,7 @@ services:
   # Karaoke Eternal Server
   # ============================================================================
   server:
-    image: radrootllc/karaoke-eternal:2.0.2@sha256:96a4ff5f14657aaa0e7308f1455fedab7065756e1e3e163522619ee3aa9f5c5f
+    image: radrootllc/karaoke-eternal:2.1.0@sha256:ea6ab55254702443bfc16fe9c21128aa0a79262c739a8419e8f72c67267ee0f1
     restart: on-failure
 
     network_mode: service:lazytainer

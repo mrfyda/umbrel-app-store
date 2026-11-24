@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-trmnl
 category: automation
 name: TRMNL
-version: "0.8.0"
+version: "0.9.1"
 tagline: Run your own TRMNL server and drive e-ink panels from your own data
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-trmnl/icon.svg
 port: 2300
@@ -72,9 +72,9 @@ repo: https://github.com/gesellix/go-trmnl
 support: https://github.com/gesellix/go-trmnl/issues
 gallery: []
 releaseNotes: >-
-  Upstream 0.8.0. This update brings the bundled go-trmnl server to the latest
-  upstream release while retaining the Home Assistant screenshotter and Joan
-  6 bridge packaging.
+  Upstream 0.9.1. This release updates Go to 1.27.4 and refreshes Go module
+  dependencies. The Home Assistant screenshotter and Joan 6 bridge remain
+  bundled as before.
 dependencies: []
 path: "/admin"
 defaultUsername: "admin"

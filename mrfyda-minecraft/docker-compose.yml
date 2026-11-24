@@ -2,7 +2,7 @@ services:
   # Lazymc is the public-facing TCP proxy. It starts the server container on
   # the first connection and stops it after it has been idle.
   lazymc:
-    image: ghcr.io/joesturge/lazymc-docker-proxy:latest
+    image: ghcr.io/joesturge/lazymc-docker-proxy:latest@sha256:5eeb988a925e842eb8de85bf14cb97546a7a773d29ea35033b75b1d0af40edfe
     networks:
       minecraft-network:
         ipv4_address: 172.22.0.2
@@ -16,9 +16,9 @@ services:
   # Lazymc controls this container through the labels below, so it must not
   # restart itself after being stopped for inactivity.
   mc:
-    # stable currently resolves to the 2026.9.2 Java 25 image. Keep the tag
-    # for readability and the index digest for reproducible amd64/arm64 pulls.
-    image: itzg/minecraft-server:2026.9.2-java25@sha256:de5d1b1a83eba576f6c8a688fac2a3523ce457724cdebc8ea48d7818b74cdf6e
+    # The Java 25 image is pinned by its multi-platform index digest. Keep the
+    # tag for readability and the index digest for reproducible pulls.
+    image: itzg/minecraft-server:2026.11.1-java25@sha256:0634ff76eee896c7e9760a35117d24fad394857d10bc8c1d9bc7f7ff7deef3c2
     networks:
       minecraft-network:
         ipv4_address: 172.22.0.3

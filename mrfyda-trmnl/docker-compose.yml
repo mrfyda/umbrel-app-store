@@ -58,7 +58,7 @@ services:
   #     go-trmnl's entire route surface is the device API plus an /admin HTML
   #     UI. That is what the screen-sync service below exists to work around.
   server:
-    image: ghcr.io/gesellix/go-trmnl:0.8.0@sha256:0b4bff1289af1b5a524291ac6ee2607a77c692f6ae70d6cfe10cbedf749f1649
+    image: ghcr.io/gesellix/go-trmnl:0.9.1@sha256:45adbb73edac2b064ea542a08bfbb64c48a319961d675b24ecfa71ed984c6694
     restart: on-failure
 
     # The image is gcr.io/distroless/static-debian12:nonroot, which runs as uid
