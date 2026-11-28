@@ -58,7 +58,11 @@ services:
   #     go-trmnl's entire route surface is the device API plus an /admin HTML
   #     UI. That is what the screen-sync service below exists to work around.
   server:
-    image: ghcr.io/gesellix/go-trmnl:0.9.1@sha256:45adbb73edac2b064ea542a08bfbb64c48a319961d675b24ecfa71ed984c6694
+    # 0.10.0 draws at the panel size the device reports in its Width/Height
+    # headers instead of a fixed 800x480. The Joan bridge reports 1024x758, so
+    # the dashboard capture arrives scaled to fit that canvas and is letterboxed
+    # on white rather than stretched by the bridge as it was before.
+    image: ghcr.io/gesellix/go-trmnl:0.10.0@sha256:01475b0e8396dd7daca26d539bdf3ace43d7e0fca097acfa62648237965c4043
     restart: on-failure
 
     # The image is gcr.io/distroless/static-debian12:nonroot, which runs as uid
@@ -133,7 +137,7 @@ services:
     # multi-arch manifest, so this tag is literally the aarch64 build and this
     # app will not install on an Intel or AMD Umbrel host. Swap the two
     # occurrences of aarch64 for amd64 there.
-    image: ghcr.io/usetrmnl/trmnl-ha-aarch64:0.10.3@sha256:b919250752c4d774137fc40eadd8424e5c521bd805cb14312490b8c0378a8829
+    image: ghcr.io/usetrmnl/trmnl-ha-aarch64:0.15.9@sha256:e88edc05c7e7e3ec6c678ea16985cc019c802234e5be6574f9e579bd48902a09
     restart: on-failure
 
     ports:
@@ -195,7 +199,7 @@ services:
   # ⚠️ This is an HTML form, not an API, and upstream owes it no stability. If
   # the dashboard stops updating after a go-trmnl upgrade, look here first.
   screen-sync:
-    image: curlimages/curl:8.22.0@sha256:58adaa4e8dca9c988bae2aba4ab3434a0bb2da16bbe3f92dec39ec7785166777
+    image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
     restart: on-failure
     depends_on:
       - server
