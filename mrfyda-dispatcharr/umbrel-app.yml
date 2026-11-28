@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-dispatcharr
 category: media
 name: Dispatcharr
-version: "0.34.1"
+version: "0.34.1a"
 tagline: Manage IPTV streams, EPG data and VOD in one place
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-dispatcharr/icon.svg
 port: 9191
@@ -53,15 +53,16 @@ repo: https://github.com/Dispatcharr/Dispatcharr
 support: https://github.com/Dispatcharr/Dispatcharr/issues
 gallery: []
 releaseNotes: >-
-  Upstream 0.34.1. This release fixes uploaded plugin files being deleted
-  during plugin updates, preserves plugin data when a managed plugin becomes
-  unmanaged, and restores network access for plugin actions that need it.
+  Packaging update; Dispatcharr itself is unchanged at 0.34.1. The Valkey
+  sidecar moves to 9.2.1, whose behaviour changes are confined to sorted-set
+  score parsing, JSON path deletion and save-point counting, and Lazytainer
+  moves to 2.0.31, which picks up golang.org/x/net 0.37 to 0.55 and an
+  OpenTelemetry bump.
 
 
-  The app remains packaged as Dispatcharr's all-in-one image with a separate
-  Valkey sidecar. The image includes substantial streaming, DVR, guide, VOD,
-  and security fixes since 0.31.0; see the upstream release notes for the full
-  list.
+  Upstream's 0.34.1 fixes uploaded plugin files being deleted during plugin
+  updates, preserves plugin data when a managed plugin becomes unmanaged, and
+  restores network access for plugin actions that need it.
 dependencies: []
 path: ""
 defaultUsername: ""

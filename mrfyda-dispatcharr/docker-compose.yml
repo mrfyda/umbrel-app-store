@@ -30,7 +30,10 @@ services:
   # effectively host root. It is why the official Umbrel App Store forbids this
   # and why this app lives in a personal store instead.
   lazytainer:
-    image: ghcr.io/vmorganp/lazytainer:sha-919abb2@sha256:c6c76d8534e9d74732e415e92401b3ca37a8274dad7b3496993a8f9def074149
+    # sha-53bb16a is upstream v2.0.31; the tagged images are multi-arch, the
+    # release-numbered one (2.0.31) is an amd64-only manifest, so the commit tag
+    # is what to pin.
+    image: ghcr.io/vmorganp/lazytainer:sha-53bb16a@sha256:ee0189e5435fb4294cb70c2f98e29910fe571f2c20e0513be7556e157964a447
     restart: on-failure
     volumes:
       # Under Portainer this was /data/docker.sock, because Portainer's own
@@ -99,11 +102,16 @@ services:
   # reports that version over the wire, which is what redis-py, kombu and
   # channels_redis negotiate against — and its image ships redis-server and
   # redis-cli as symlinks, so nothing here has to know the difference.
-  # Measured on arm64, the same command line against the same running
-  # Dispatcharr, as anonymous RSS / total container memory / image size:
+  # Measured on arm64 with 9.1.2 — the version first packaged here, since
+  # re-measuring was not worth a reboot — against the same running Dispatcharr,
+  # as anonymous RSS / total container memory / image size:
   #
   #   valkey 9.1.2-alpine   3.7 MiB /  5 MiB /  22 MB   no modules
   #   redis  8.10.1         6.2 MiB / 23 MiB /  55 MB   5 modules
+  #
+  # 9.2.1 is what is pinned now. It keeps the Alpine 3.24 base and grows the
+  # image by about 5 MB; the margin below comes from the modules redis loads and
+  # valkey does not, which is a property of the two images, not of the release.
   #
   # The container figure is the wider gap because it also counts the module
   # objects once they are mapped in.
@@ -115,7 +123,7 @@ services:
   # There is no flag to turn that off; only bypassing the entrypoint or leaving
   # the image. Valkey ships no modules to begin with.
   valkey:
-    image: valkey/valkey:9.1.2-alpine@sha256:a0dbf4c1d5708782907c10e2c72deff317518518b5288a58416981d9db95d30b
+    image: valkey/valkey:9.2.1-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
     restart: on-failure
     depends_on:
       - lazytainer

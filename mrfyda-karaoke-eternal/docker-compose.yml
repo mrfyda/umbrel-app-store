@@ -21,7 +21,10 @@ services:
   # which is effectively host root access. That is why this app is in a
   # personal store rather than the official Umbrel App Store.
   lazytainer:
-    image: ghcr.io/vmorganp/lazytainer:sha-919abb2@sha256:c6c76d8534e9d74732e415e92401b3ca37a8274dad7b3496993a8f9def074149
+    # sha-53bb16a is upstream v2.0.31; the tagged images are multi-arch, the
+    # release-numbered one (2.0.31) is an amd64-only manifest, so the commit tag
+    # is what to pin.
+    image: ghcr.io/vmorganp/lazytainer:sha-53bb16a@sha256:ee0189e5435fb4294cb70c2f98e29910fe571f2c20e0513be7556e157964a447
     restart: on-failure
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
