@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-rs-matter-server
 category: automation
 name: rs-matter-server
-version: "0.1.6"
+version: "0.1.7"
 tagline: A Matter controller server in Rust
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-rs-matter-server/icon.svg
 port: 5580
@@ -37,8 +37,10 @@ repo: https://github.com/mrfyda/rs-matter-server
 support: https://github.com/mrfyda/rs-matter-server/issues
 gallery: []
 releaseNotes: >-
-  Upstream 0.1.6. Includes the latest Matter controller reliability and
-  compatibility fixes.
+  Upstream 0.1.7. Handles chunked attribute reports that carry a list_index
+  attribute, which collect_attributes previously did not. Also finds rs-matter's
+  generated clusters instead of spelling out their path, and bumps rustls to
+  0.23.46.
 dependencies: []
 path: "/health"
 defaultUsername: ""
