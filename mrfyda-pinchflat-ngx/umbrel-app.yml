@@ -26,14 +26,19 @@ description: >-
 
 
   ⚠️ Same port, same /config and same /downloads as the official Umbrel App
-  Store's Pinchflat, so the two cannot run at once. Moving over is a folder
-  copy, not a rebuild: copy the official app's config folder somewhere safe,
-  uninstall it, install this one, then copy that folder into this app's data
-  folder. The first start opens on a library review, and nothing on disk is
-  touched until you confirm it. That review only accepts a database from
-  upstream's latest release, so if the container exits asking you to update
-  the original Pinchflat first, start the official app once, let it finish
-  upgrading, stop it, and copy its config again.
+  Store's Pinchflat, so the two cannot run at once. Nothing carries over by
+  itself: the old install keeps its data under its own app id, in
+  ~/umbrel/app-data/pinchflat/data/config, while this app only reads
+  ~/umbrel/app-data/mrfyda-pinchflat-ngx/data/config. Install this app, stop
+  it, copy the old config folder over the new one, then start it again.
+
+
+  The first start after that opens on a library review, and nothing on disk is
+  touched until you confirm it. Two things get in the way. Uninstalling the
+  official app deletes its data, so copy the folder out before you do. And the
+  review only accepts a database from upstream's latest release, so if the
+  container exits asking you to update the original Pinchflat first, start the
+  official app once, let it finish upgrading, stop it, and copy again.
 
 
   A media profile — output template, quality, SponsorBlock, subtitles — decides
