@@ -23,6 +23,8 @@ repository's URL.
   ([source](https://github.com/itzg/docker-minecraft-server))
 - **Maki** — track manga chapters, search with Prowlarr, and download through
   Transmission. ([source](https://github.com/OrbitMPGH/Maki))
+- **Pinchflat-ngx** — archive YouTube channels, playlists and single videos
+  into your own library. ([source](https://github.com/TheBadFella/Pinchflat-NGX))
 
 ## A note on sleeping apps
 

@@ -1,0 +1,88 @@
+manifestVersion: 1.1
+id: mrfyda-pinchflat-ngx
+category: media
+name: Pinchflat-ngx
+version: "2026.11.3"
+tagline: Download YouTube channels and playlists into your own library
+icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-pinchflat-ngx/icon.svg
+port: 8945
+description: >-
+  Point Pinchflat-ngx at a YouTube channel, playlist or single video and it
+  keeps a local copy of what it finds: video, audio, thumbnails, subtitles,
+  metadata and NFO files, cut with SponsorBlock if you want. Sources are
+  re-checked on a schedule, so a channel you follow stays archived without you
+  doing anything.
+
+
+  Files land in Umbrel's shared Downloads folder, one folder per source, which
+  is the same tree Jellyfin, Plex and Emby read from. Point a library at it and
+  Pinchflat can also ask those servers to refresh after a download finishes.
+
+
+  This is the enhanced fork of Pinchflat — Material 3 interface, PostgreSQL
+  support, OIDC single sign-on, local disk staging for network storage, ordered
+  codec preferences and in-app yt-dlp updates. This app runs the SQLite image:
+  the database, cookies, plugins and logs all live in the app's data folder.
+
+
+  ⚠️ Same port, same /config and same /downloads as the official Umbrel App
+  Store's Pinchflat, so the two cannot run at once. Moving over is a folder
+  copy, not a rebuild: copy the official app's config folder somewhere safe,
+  uninstall it, install this one, then copy that folder into this app's data
+  folder. The first start opens on a library review, and nothing on disk is
+  touched until you confirm it. That review only accepts a database from
+  upstream's latest release, so if the container exits asking you to update
+  the original Pinchflat first, start the official app once, let it finish
+  upgrading, stop it, and copy its config again.
+
+
+  A media profile — output template, quality, SponsorBlock, subtitles — decides
+  what gets downloaded; then add a source. Cookies can be uploaded under
+  Settings if YouTube asks you to prove you are not a robot.
+
+
+  ⚠️ Podcast feeds and direct media URLs (/sources/<uuid>/feed,
+  /media/<uuid>/stream) sit behind Umbrel's login like the rest of the app. A
+  podcast app cannot present that login, so those URLs work in a browser and
+  nowhere else. Downloading, media-server refreshes and notifications run
+  inside the container and are unaffected.
+
+
+  ⚠️ The app has no login of its own. Umbrel's login is the only thing in
+  front of it, so anyone you give Umbrel access to can change sources and
+  delete media.
+developer: TheBadFella
+website: https://github.com/TheBadFella/Pinchflat-NGX/wiki
+submitter: mrfyda
+submission: https://github.com/mrfyda/umbrel-app-store
+repo: https://github.com/TheBadFella/Pinchflat-NGX
+support: https://github.com/TheBadFella/Pinchflat-NGX/issues
+gallery: []
+releaseNotes: >-
+  First packaging of upstream 2026.11.3, running the SQLite image. Sources is
+  rebuilt around a poster grid with inline status, frequency, retention and
+  cutoff controls, global search arrives on Ctrl/Cmd+K, and Active Tasks, Job
+  Queue and System Health move to a new Activity page. Long settings forms
+  gain section navigation and a setting filter.
+
+
+  Downloads gain ordered video and audio codec preferences, per-source rolling
+  cutoffs, keep-newest limits, per-source SponsorBlock categories, a title
+  filter builder, and scoped yt-dlp options on profiles, sources and single
+  videos. Containers now support non-root startup through PUID/PGID, which
+  this app sets to 1000:1000 so the media servers can read what it writes. New
+  sources start with members-only downloads off, since those usually fail
+  without cookies.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+permissions:
+  - STORAGE_DOWNLOADS
+environment:
+  - name: POT_PROVIDER_URL
+    services: [server]
+    note: >-
+      A bgutil PO-token provider, e.g. http://10.0.0.5:4416. Only needed once
+      YouTube refuses downloads without one. Leave empty to keep the provider
+      disabled; Diagnostics can test the address.

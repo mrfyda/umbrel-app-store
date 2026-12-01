@@ -1,0 +1,67 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: mrfyda-pinchflat-ngx_server_1
+      APP_PORT: 8945
+      # Umbrel's login stays in front of the app, which is what makes leaving
+      # BASIC_AUTH_USERNAME/PASSWORD unset below safe. The cost is that the
+      # podcast-feed and media-stream routes cannot be reached by the software
+      # that would actually use them: a podcast app has no Umbrel session
+      # cookie, and those routes only accept Basic Auth or nothing. The
+      # browser UI is unaffected. See the description in umbrel-app.yml.
+
+  # ============================================================================
+  # Pinchflat-ngx — one container, no sidecars
+  # ============================================================================
+  #
+  # Deliberately no Lazytainer here, unlike Dispatcharr and Karaoke Eternal in
+  # this store. Pinchflat's job is scheduled work — hourly source indexing,
+  # download queues, retention sweeps — so a container that stops when nobody
+  # has the web UI open would do nothing at all.
+  server:
+    # 2026.11.3, SQLite variant. The `-postgres` tag is the same application
+    # against PostgreSQL 18, which buys nothing here: it is another container,
+    # another volume and another backup to keep, for a library that a single
+    # Umbrel host serves to one household. The image creates its schema and
+    # migrates on start either way.
+    image: ghcr.io/thebadfella/pinchflat-ngx:2026.11.3@sha256:1836ed78d46ea99755316e2cf9e5c401af04431e6fbbac779171ae397f5db717
+    restart: unless-stopped
+
+    volumes:
+      # SQLite database, logs, cookies.txt, yt-dlp plugins and the session key
+      # that 2026.11.3 generates on first start into /config/.secret_key_base.
+      # That hidden file is a secret and it is what keeps browser sessions
+      # valid across restarts, so this directory is the backup.
+      #
+      # /config and /downloads match the official Umbrel Pinchflat app, which
+      # is what makes moving here a copy of its config folder rather than a
+      # rebuild of every source.
+      - ${APP_DATA_DIR}/data/config:/config
+      # The media root. Umbrel's shared Downloads folder, so Jellyfin, Plex and
+      # Emby in this store can be pointed at the same tree without a second
+      # copy. Pinchflat creates one folder per source under it.
+      - ${UMBREL_ROOT}/data/storage/downloads:/downloads
+
+    environment:
+      TZ: ${TZ:-UTC}
+
+      # The image starts as root and drops to this pair before migrations and
+      # the application run (new in 2026.11.3). Without it everything lands in
+      # /downloads owned by root, and the media server scanning that tree as
+      # uid 1000 cannot read it. 1000:1000 is what Umbrel owns app data as and
+      # what every other app in this store writes as.
+      #
+      # Startup only repairs the top-level directories here, which is all a
+      # fresh install needs. FIX_PERMISSIONS is not set: it exists for
+      # installs that already have root-owned files, and it refuses to touch
+      # the media tree anyway.
+      PUID: "1000"
+      PGID: "1000"
+
+      # The YouTube PO-token provider is opt-in upstream and stays opt-in here,
+      # because it is a second container that only matters once YouTube starts
+      # refusing downloads. Point this at a bgutil provider's address when that
+      # happens; Diagnostics has a test button for it.
+      POT_PROVIDER_URL: ${POT_PROVIDER_URL:-}
