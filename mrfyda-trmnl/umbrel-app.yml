@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-trmnl
 category: automation
 name: TRMNL
-version: "0.10.0a"
+version: "0.10.0b"
 tagline: Run your own TRMNL server and drive e-ink panels from your own data
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-trmnl/icon.svg
 port: 2300
@@ -41,10 +41,11 @@ description: >-
   you list it.
 
 
-  Setup order matters. Add the panel's MAC under Devices, then enter the
-  panel credentials and the Static Image screen id in this app's umbrelOS 2.0
-  settings. Until the device and screen exist, the Joan bridge and dashboard
-  sync remain idle; the rest of the app works.
+  Setup order matters. Add the panel's MAC under Devices, open that device's
+  page and copy its API key, then set the MAC in this app's settings and the
+  key under the joan service's Advanced settings, where it is named
+  ACCESS_TOKEN. Until the device and the Static Image screen exist, the Joan
+  bridge and dashboard sync remain idle; the rest of the app works.
 
 
   ⚠️ Umbrel's login is disabled for this app. TRMNL's device protocol is a MAC
@@ -72,19 +73,20 @@ repo: https://github.com/gesellix/go-trmnl
 support: https://github.com/gesellix/go-trmnl/issues
 gallery: []
 releaseNotes: >-
-  Bundled Joan 6 bridge updated to upstream 0.1.0, a fix for what the panel
+  The bundled Joan 6 bridge moves to upstream 0.1.0, which fixes what the panel
   actually drew. The PV3 pre-header was being fed the wrong pixels, so on
   hardware full frames sat nine rows too low and partial updates — a clock
-  ticking, one calendar entry changing — came out scrambled. Polling also no
-  longer races TRMNL's refresh_rate against the fallback interval, and an image
-  counts as sent only once the panel acknowledges it, instead of on a write
-  that may have been lost.
+  ticking, one calendar entry changing — came out scrambled. Polling no longer
+  races TRMNL's refresh_rate against the fallback interval, and an image counts
+  as sent only once the panel acknowledges it.
 
 
-  The rest of the app is unchanged: go-trmnl 0.10.0, the 0.15.9 screenshotter,
-  and no settings to revisit. Upstream split the bridge into reusable Go
-  packages in the same release, which is why the image tag is a commit rather
-  than a version.
+  If the joan container keeps logging "required: -trmnl-server, -device-id,
+  -access-token", the value it is missing is the panel's API key, not its MAC:
+  open the device under Devices in the admin UI, copy the API key from its
+  page, and add it as ACCESS_TOKEN under Settings → Advanced → joan. Umbrel
+  keeps one value per variable name for the whole app, so that key cannot have
+  a field of its own next to the Home Assistant token.
 dependencies: []
 path: "/admin"
 defaultUsername: "admin"
@@ -115,10 +117,10 @@ environment:
     services: [joan]
     default: AA:BB:CC:DD:EE:FF
     note: >-
-      The Joan panel's MAC address, uppercase — a lowercase one is rejected as
-      an invalid device ID. Add the same address under Devices in the admin UI,
-      then enter its access token in Settings → Advanced for the joan service
-      as ACCESS_TOKEN. The bridge restarts until both values are set.
+      The panel's MAC, uppercase — a lowercase one is rejected as an invalid
+      device ID. Add it under Devices in the admin UI, then put that device's
+      API key in the joan service's Advanced settings as ACCESS_TOKEN. The
+      bridge restarts until both are set.
   - name: SCREEN_ID
     services: [screen-sync]
     note: >-
