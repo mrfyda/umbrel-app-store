@@ -328,21 +328,16 @@ services:
       # ⚠️ Uppercase. A lowercase MAC is rejected with "Invalid device ID".
       DEVICE_ID: ${DEVICE_ID:-}
 
-      # The api_key go-trmnl issues for this MAC, from the device's page under
-      # Devices. Umbrel keeps one value per variable name for the whole app, so
-      # this cannot be a normal setting beside the screenshotter's Home
-      # Assistant token, which already owns ACCESS_TOKEN. Two routes fill this
-      # line instead, and they are both needed:
-      #
-      #   - Settings → Advanced → joan, a custom variable named ACCESS_TOKEN.
-      #     umbreld writes it into this service directly, so it lands after this
-      #     file and wins over the empty interpolation below.
-      #   - data/joan/joan.env with JOAN_ACCESS_TOKEN, which exports.sh reads
-      #     into the shell environment compose interpolates from. That is the
-      #     only route on umbrelOS 1.x. Restart the app after editing it: the
-      #     file is read when compose runs, not watched.
+      # No ACCESS_TOKEN line here, and that is deliberate. The bridge needs the
+      # api_key go-trmnl issues for this MAC, from the device's page under
+      # Devices, but Umbrel keeps one value per variable name for the whole app
+      # and the screenshotter already owns ACCESS_TOKEN. So this one arrives as
+      # a custom variable for this service — Settings → Advanced → joan →
+      # ACCESS_TOKEN — which umbreld writes straight into the service. There is
+      # nothing for this file to interpolate: a ${JOAN_ACCESS_TOKEN} default
+      # would read the shell environment, which nothing fills, and would only
+      # advertise a name the container never sees.
       #
       # Unset, the bridge exits with "required: -trmnl-server, -device-id,
       # -access-token" without saying which one is missing, so a missing token
       # reads exactly like a missing MAC.
-      ACCESS_TOKEN: ${JOAN_ACCESS_TOKEN:-}
