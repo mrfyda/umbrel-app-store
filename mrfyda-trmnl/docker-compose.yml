@@ -277,18 +277,29 @@ services:
   # trmnl-joan-bridge — a Joan 6 panel pretending to be a TRMNL device
   # ============================================================================
   #
-  # Unchanged from its Portainer stack, and unaffected by the server swap: it
+  # The same shape as its Portainer stack, and unaffected by the server swap: it
   # speaks the device half of the BYOS contract — GET /api/display with ID and
   # Access-Token headers, expecting image_url and refresh_rate back — and
   # go-trmnl implements exactly that. It re-encodes the returned image as
   # Visionect PV3 frames and forwards the panel's battery and RSSI back up as
   # standard headers, so telemetry still lands in the device page.
   #
+  # 0.1.0 fixes the PV3 pixel order — the first 4720 bytes of a frame belong in
+  # the pre-header, the rest in the LZ4 blocks — which on hardware had shifted
+  # full frames down nine rows and scrambled partial updates. A dashboard that
+  # changes a corner is a partial update, so the previous pin was visibly wrong
+  # on a real panel. Upstream tags images by commit rather than semver: v0.1.0
+  # is 26f75bf.
+  #
+  # 0.1.0 also adds MODEL and CAPTURE_DIR. Neither is exposed as a setting:
+  # joan6 is the only panel upstream defines, and capture writes a hex dump of
+  # every connection for protocol work, not for running a panel.
+  #
   # The one thing to know is that go-trmnl does not auto-provision: add the
   # panel's MAC under Devices before this can get a token, or it will poll a
   # 404 forever.
   joan:
-    image: ghcr.io/mrfyda/trmnl-joan-bridge:641c708@sha256:f58295ae6bc6df5f41f1cf29e249432ac5f4e072b27cdaa53a33529fba1b3eb9
+    image: ghcr.io/mrfyda/trmnl-joan-bridge:26f75bf@sha256:ff58cad06bcc35837be8353ffefc77d188831e96bb793f7bf1f78ce6821298b7
     restart: on-failure
     depends_on:
       - server

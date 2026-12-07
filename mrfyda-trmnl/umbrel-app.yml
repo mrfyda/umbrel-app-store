@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-trmnl
 category: automation
 name: TRMNL
-version: "0.10.0"
+version: "0.10.0a"
 tagline: Run your own TRMNL server and drive e-ink panels from your own data
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-trmnl/icon.svg
 port: 2300
@@ -72,16 +72,19 @@ repo: https://github.com/gesellix/go-trmnl
 support: https://github.com/gesellix/go-trmnl/issues
 gallery: []
 releaseNotes: >-
-  Upstream 0.10.0. Screens are now drawn at the panel size the device reports
-  instead of a fixed 800x480, so the 800x480 dashboard capture is scaled to
-  1024x614 and letterboxed on white on the Joan 6's 1024x758 panel, where the
-  bridge used to stretch it to fill. Devices can now be served PNG as well as
-  BMP, and the release adds a weather layout for small panels.
+  Bundled Joan 6 bridge updated to upstream 0.1.0, a fix for what the panel
+  actually drew. The PV3 pre-header was being fed the wrong pixels, so on
+  hardware full frames sat nine rows too low and partial updates — a clock
+  ticking, one calendar entry changing — came out scrambled. Polling also no
+  longer races TRMNL's refresh_rate against the fallback interval, and an image
+  counts as sent only once the panel acknowledges it, instead of on a write
+  that may have been lost.
 
 
-  The bundled Home Assistant screenshotter moves to 0.15.9 and screen-sync's
-  curl to 8.23.0; upstream's port-10000 access secret guards Home Assistant
-  installs, not this standalone container.
+  The rest of the app is unchanged: go-trmnl 0.10.0, the 0.15.9 screenshotter,
+  and no settings to revisit. Upstream split the bridge into reusable Go
+  packages in the same release, which is why the image tag is a commit rather
+  than a version.
 dependencies: []
 path: "/admin"
 defaultUsername: "admin"
