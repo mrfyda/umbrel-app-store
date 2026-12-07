@@ -328,19 +328,21 @@ services:
       # ⚠️ Uppercase. A lowercase MAC is rejected with "Invalid device ID".
       DEVICE_ID: ${DEVICE_ID:-}
 
-      # No ACCESS_TOKEN line here on purpose, and no ${JOAN_ACCESS_TOKEN}
-      # default to hide behind: compose interpolates from the shell environment,
-      # not from a service's own environment, so that default would always be
-      # empty and would only suggest a name that cannot work.
+      # The api_key go-trmnl issues for this MAC, from the device's page under
+      # Devices. Umbrel keeps one value per variable name for the whole app, so
+      # this cannot be a normal setting beside the screenshotter's Home
+      # Assistant token, which already owns ACCESS_TOKEN. Two routes fill this
+      # line instead, and they are both needed:
       #
-      # The bridge needs a second ACCESS_TOKEN — the panel's API key, from the
-      # device's page under Devices — and Umbrel keeps one value per variable
-      # name for the whole app, so it cannot be a normal setting beside the
-      # screenshotter's Home Assistant token. It arrives as this service's
-      # ACCESS_TOKEN through Settings → Advanced → joan, which writes the key
-      # into the service directly and so needs nothing here. The screenshotter's
-      # token is delivered the same way.
+      #   - Settings → Advanced → joan, a custom variable named ACCESS_TOKEN.
+      #     umbreld writes it into this service directly, so it lands after this
+      #     file and wins over the empty interpolation below.
+      #   - data/joan/joan.env with JOAN_ACCESS_TOKEN, which exports.sh reads
+      #     into the shell environment compose interpolates from. That is the
+      #     only route on umbrelOS 1.x. Restart the app after editing it: the
+      #     file is read when compose runs, not watched.
       #
-      # Missing it looks like a missing MAC: the bridge exits with
-      # "required: -trmnl-server, -device-id, -access-token" without saying
-      # which one is unset.
+      # Unset, the bridge exits with "required: -trmnl-server, -device-id,
+      # -access-token" without saying which one is missing, so a missing token
+      # reads exactly like a missing MAC.
+      ACCESS_TOKEN: ${JOAN_ACCESS_TOKEN:-}
