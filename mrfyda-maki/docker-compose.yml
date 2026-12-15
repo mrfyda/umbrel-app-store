@@ -12,7 +12,7 @@ services:
       PROXY_AUTH_WHITELIST: "/api/v1/opds/*,/api/v1/kosync/*"
 
   app:
-    image: ghcr.io/orbitmpgh/maki:0.38.0@sha256:dc598192572c1c3b294f5016e27b6d0ddc70d7d26555b2293a63936024fa43f1
+    image: ghcr.io/orbitmpgh/maki:0.40.0@sha256:69d1253b52334c0b194da494e6d4e51e772108ab59299af94c3c2f29a84906c9
     restart: unless-stopped
     volumes:
       - ${APP_DATA_DIR}/data/config:/config

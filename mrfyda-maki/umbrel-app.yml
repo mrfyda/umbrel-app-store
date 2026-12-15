@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-maki
 category: media
 name: Maki
-version: "0.38.0"
+version: "0.40.0"
 tagline: Track manga series and collect chapters
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-maki/icon.svg
 port: 8990
@@ -26,12 +26,23 @@ repo: https://github.com/OrbitMPGH/Maki
 support: https://github.com/OrbitMPGH/Maki/issues
 gallery: []
 releaseNotes: >-
-  Upstream 0.38.0 redesigns Discover and its recommendations, adds word-based
-  series ratings, source-specific proxies, and a sharper Maki 2x HQ upscaling
-  model. It can reconcile chapters that one source lists in parts and another
-  lists whole; on upgrade it checks existing series, moves folded part files
-  to the recycle bin, and carries over reading position, bookmarks, and notes.
-  MangaBaka ratings sent before this release may need to be rated again.
+  Upstream 0.40.0, which also brings the 0.39.0 changes. Server upscaling setup
+  measures the host and picks the models for it, and a new Maki 2x model
+  replaces both 2x and 2x HQ. Aggregator watermarks can be removed as pages are
+  served, chapter numbers and volumes can be edited by hand, Chinese libraries
+  import under either script, and chapter titles can be formatted for Komga,
+  OPDS and ComicInfo.xml. A Discover series card now ends with a trail of
+  series to hop to, and Settings gains an accessibility card and a log viewer.
+  Maki uses noticeably less memory and loads pages faster.
+
+
+  Before upgrading: Maki 2x HQ is gone, and pages already upscaled with a
+  server model are made again the next time they are read. On x86_64 the image
+  now carries OpenVINO and is about 143 MB larger; arm64 is unchanged. Adaptive
+  scrolling in Continuous mode is turned on once for every reader. Live updates
+  now refuse pages opened from other sites, so a reverse proxy in front of Maki
+  must pass the original Host header — nginx needs proxy_set_header Host
+  $http_host — or live updates stop working.
 dependencies:
   - transmission
   - prowlarr
