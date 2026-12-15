@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-trmnl
 category: automation
 name: TRMNL
-version: "0.10.0e"
+version: "0.10.0f"
 tagline: Run your own TRMNL server and drive e-ink panels from your own data
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-trmnl/icon.svg
 port: 2300
@@ -73,13 +73,15 @@ repo: https://github.com/gesellix/go-trmnl
 support: https://github.com/gesellix/go-trmnl/issues
 gallery: []
 releaseNotes: >-
-  Packaging update; go-trmnl itself is unchanged at 0.10.0. The bundled Home
-  Assistant screenshotter moves to 0.16.0, where a dashboard with history graph
-  cards no longer waits out the full capture limit — each update to a graphed
-  sensor used to count as page activity, so a busy home took the whole twelve
-  seconds and a panel with a short download timeout gave up. A schedule can
-  also be sent an image Home Assistant already has, such as a camera snapshot,
-  instead of a dashboard screenshot. The curl sidecar moves to 8.24.0.
+  Packaging update; nothing changes in how the app behaves. The bundled Joan 6
+  bridge is now pinned by its release version, 0.1.1, instead of by a commit
+  SHA, so the pin states which release it is rather than which build. The
+  bridge itself is unchanged: 0.1.1 is a rebuild of 0.1.0's code.
+
+
+  The joan container is re-created from that image on update, which interrupts
+  a panel mid-refresh at worst; it reconnects and asks for the next screen on
+  its own timer.
 dependencies: []
 path: "/admin"
 defaultUsername: "admin"

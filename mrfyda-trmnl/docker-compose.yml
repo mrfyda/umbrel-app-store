@@ -288,8 +288,13 @@ services:
   # the pre-header, the rest in the LZ4 blocks — which on hardware had shifted
   # full frames down nine rows and scrambled partial updates. A dashboard that
   # changes a corner is a partial update, so the previous pin was visibly wrong
-  # on a real panel. Upstream tags images by commit rather than semver: v0.1.0
-  # is 26f75bf.
+  # on a real panel.
+  #
+  # Pinned by release tag as of 0.1.1. Until then the image was only tagged by
+  # commit, so the pin had to name 26f75bf and a reader could not tell 0.1.0
+  # from anything else. 0.1.1 changes nothing in the bridge: it is the release
+  # that taught the build to tag images from the version tag, and this image is
+  # a fresh build of the same commit.
   #
   # 0.1.0 also adds MODEL and CAPTURE_DIR. Neither is exposed as a setting:
   # joan6 is the only panel upstream defines, and capture writes a hex dump of
@@ -299,7 +304,7 @@ services:
   # panel's MAC under Devices before this can get a token, or it will poll a
   # 404 forever.
   joan:
-    image: ghcr.io/mrfyda/trmnl-joan-bridge:26f75bf@sha256:ff58cad06bcc35837be8353ffefc77d188831e96bb793f7bf1f78ce6821298b7
+    image: ghcr.io/mrfyda/trmnl-joan-bridge:0.1.1@sha256:23c38a9853ceb2b265ff02819e9b1de21e2bbc801e9c27ff2ed20a5b25c28df1
     restart: on-failure
     depends_on:
       - server
