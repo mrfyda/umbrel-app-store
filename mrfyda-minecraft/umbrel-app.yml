@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-minecraft
 category: games
 name: Minecraft
-version: "2026.12.0"
+version: "2026.12.0a"
 tagline: A Fabric Minecraft server that sleeps when nobody is playing
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-minecraft/icon.svg
 port: 25565
@@ -40,11 +40,11 @@ repo: https://github.com/itzg/docker-minecraft-server
 support: https://github.com/itzg/docker-minecraft-server/issues
 gallery: []
 releaseNotes: >-
-  Upstream 2026.12.0. It fixes pack downloads from Leaf after the move to Fill
-  v3, skips the generic pack checksum when a forced update reuses a pack, and
-  force-includes wakes-reforged for TerraFirmaGreg Modern. mc-image-helper
-  moves to 1.81.1 and rcon-cli to 1.10.0. This app continues to use the Java 25
-  image.
+  Packaging update; the Minecraft server image is unchanged at 2026.12.0. The
+  Lazymc proxy now follows upstream's release tag, v2.8.0, instead of latest,
+  which is the same image by digest: nothing is downloaded again and the proxy
+  behaves as before. What changes is that the pin names a build that can be
+  compared, so a later update is a decision rather than a surprise.
 dependencies: []
 path: ""
 defaultUsername: ""

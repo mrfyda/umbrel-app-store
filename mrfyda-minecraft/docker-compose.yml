@@ -1,8 +1,13 @@
 services:
   # Lazymc is the public-facing TCP proxy. It starts the server container on
   # the first connection and stops it after it has been idle.
+  #
+  # Upstream publishes a release tag per build, so this follows v2.8.0 rather
+  # than latest: a tag that means the same thing and can be compared, instead of
+  # one that silently moves. v2.8.0 and latest are the same digest today, so the
+  # retag pulled nothing new — it only made the pin say which build it is.
   lazymc:
-    image: ghcr.io/joesturge/lazymc-docker-proxy:latest@sha256:5eeb988a925e842eb8de85bf14cb97546a7a773d29ea35033b75b1d0af40edfe
+    image: ghcr.io/joesturge/lazymc-docker-proxy:v2.8.0@sha256:5eeb988a925e842eb8de85bf14cb97546a7a773d29ea35033b75b1d0af40edfe
     networks:
       minecraft-network:
         ipv4_address: 172.22.0.2
