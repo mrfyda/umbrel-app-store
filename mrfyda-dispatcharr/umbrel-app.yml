@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-dispatcharr
 category: media
 name: Dispatcharr
-version: "0.34.1a"
+version: "0.34.1b"
 tagline: Manage IPTV streams, EPG data and VOD in one place
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-dispatcharr/icon.svg
 port: 9191
@@ -54,15 +54,17 @@ support: https://github.com/Dispatcharr/Dispatcharr/issues
 gallery: []
 releaseNotes: >-
   Packaging update; Dispatcharr itself is unchanged at 0.34.1. The Valkey
-  sidecar moves to 9.2.1, whose behaviour changes are confined to sorted-set
-  score parsing, JSON path deletion and save-point counting, and Lazytainer
-  moves to 2.0.31, which picks up golang.org/x/net 0.37 to 0.55 and an
-  OpenTelemetry bump.
+  sidecar moves to 9.2.2, a security release that fixes eight CVEs — a Sentinel
+  hello that disclosed the primary's password, a Sentinel configuration
+  injection through a hello hostname, use-after-frees in the script debugger
+  and in RESTORE, heap overflows in the argument splitter and in the debugger's
+  PRINT, an integer overflow in HSETEX, and a leaked Lua state under CLUSTER
+  REPLICATE. It also fixes lost replies with I/O threads on aarch64. The image
+  moves to an Alpine 3.25 base and is about 2.7 MB smaller.
 
 
-  Upstream's 0.34.1 fixes uploaded plugin files being deleted during plugin
-  updates, preserves plugin data when a managed plugin becomes unmanaged, and
-  restores network access for plugin actions that need it.
+  Nothing here persists or is exposed: the sidecar only carries this app's
+  Celery queue, Django cache and channels layer, all on the app network.
 dependencies: []
 path: ""
 defaultUsername: ""

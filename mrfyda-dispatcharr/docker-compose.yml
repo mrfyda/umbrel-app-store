@@ -109,8 +109,9 @@ services:
   #   valkey 9.1.2-alpine   3.7 MiB /  5 MiB /  22 MB   no modules
   #   redis  8.10.1         6.2 MiB / 23 MiB /  55 MB   5 modules
   #
-  # 9.2.1 is what is pinned now. It keeps the Alpine 3.24 base and grows the
-  # image by about 5 MB; the margin below comes from the modules redis loads and
+  # 9.2.2 is what is pinned now, for its CVEs rather than its bytes. It moves to
+  # the Alpine 3.25 base and is a little smaller than 9.2.1 was (22.1 MB against
+  # 24.8 MB on arm64); the margin below comes from the modules redis loads and
   # valkey does not, which is a property of the two images, not of the release.
   #
   # The container figure is the wider gap because it also counts the module
@@ -123,7 +124,7 @@ services:
   # There is no flag to turn that off; only bypassing the entrypoint or leaving
   # the image. Valkey ships no modules to begin with.
   valkey:
-    image: valkey/valkey:9.2.1-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
+    image: valkey/valkey:9.2.2-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
     restart: on-failure
     depends_on:
       - lazytainer
