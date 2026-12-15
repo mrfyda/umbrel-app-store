@@ -135,9 +135,9 @@ services:
   screenshot:
     # ⚠️ arm64 only. Upstream publishes per-architecture images rather than one
     # multi-arch manifest, so this tag is literally the aarch64 build and this
-    # app will not install on an Intel or AMD Umbrel host. Swap the two
-    # occurrences of aarch64 for amd64 there.
-    image: ghcr.io/usetrmnl/trmnl-ha-aarch64:0.15.9@sha256:e88edc05c7e7e3ec6c678ea16985cc019c802234e5be6574f9e579bd48902a09
+    # app will not install on an Intel or AMD Umbrel host. Swap the aarch64 in
+    # the repository name below for amd64 there.
+    image: ghcr.io/usetrmnl/trmnl-ha-aarch64:0.16.0@sha256:73af8162824c30ce77fdc35b8119cfb7f19533fac7367294a8a9584e6e139e97
     restart: on-failure
 
     ports:
@@ -199,7 +199,7 @@ services:
   # ⚠️ This is an HTML form, not an API, and upstream owes it no stability. If
   # the dashboard stops updating after a go-trmnl upgrade, look here first.
   screen-sync:
-    image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
+    image: curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
     restart: on-failure
     depends_on:
       - server

@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-trmnl
 category: automation
 name: TRMNL
-version: "0.10.0d"
+version: "0.10.0e"
 tagline: Run your own TRMNL server and drive e-ink panels from your own data
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-trmnl/icon.svg
 port: 2300
@@ -73,20 +73,13 @@ repo: https://github.com/gesellix/go-trmnl
 support: https://github.com/gesellix/go-trmnl/issues
 gallery: []
 releaseNotes: >-
-  The bundled Joan 6 bridge moves to upstream 0.1.0, which fixes what the panel
-  actually drew. The PV3 pre-header was being fed the wrong pixels, so on
-  hardware full frames sat nine rows too low and partial updates — a clock
-  ticking, one calendar entry changing — came out scrambled. Polling no longer
-  races TRMNL's refresh_rate against the fallback interval, and an image counts
-  as sent only once the panel acknowledges it.
-
-
-  If the joan container keeps logging "required: -trmnl-server, -device-id,
-  -access-token", the value it is missing is the panel's API key, not its MAC:
-  open the device under Devices in the admin UI, copy the API key from its
-  page, and add it as ACCESS_TOKEN under Settings → Advanced → joan. Umbrel
-  keeps one value per variable name for the whole app, so that key cannot have
-  a field of its own next to the Home Assistant token.
+  Packaging update; go-trmnl itself is unchanged at 0.10.0. The bundled Home
+  Assistant screenshotter moves to 0.16.0, where a dashboard with history graph
+  cards no longer waits out the full capture limit — each update to a graphed
+  sensor used to count as page activity, so a busy home took the whole twelve
+  seconds and a panel with a short download timeout gave up. A schedule can
+  also be sent an image Home Assistant already has, such as a camera snapshot,
+  instead of a dashboard screenshot. The curl sidecar moves to 8.24.0.
 dependencies: []
 path: "/admin"
 defaultUsername: "admin"
