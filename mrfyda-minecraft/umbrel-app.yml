@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-minecraft
 category: games
 name: Minecraft
-version: "2026.11.1"
+version: "2026.12.0"
 tagline: A Fabric Minecraft server that sleeps when nobody is playing
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-minecraft/icon.svg
 port: 25565
@@ -40,9 +40,11 @@ repo: https://github.com/itzg/docker-minecraft-server
 support: https://github.com/itzg/docker-minecraft-server/issues
 gallery: []
 releaseNotes: >-
-  Upstream 2026.11.1. The container adds PREFER_IPv6 for simplifying Java
-  IPv6 configuration, supports a custom SERVER_RUNNER, and includes updated
-  mc-image-helper tooling. This app continues to use the Java 25 image.
+  Upstream 2026.12.0. It fixes pack downloads from Leaf after the move to Fill
+  v3, skips the generic pack checksum when a forced update reuses a pack, and
+  force-includes wakes-reforged for TerraFirmaGreg Modern. mc-image-helper
+  moves to 1.81.1 and rcon-cli to 1.10.0. This app continues to use the Java 25
+  image.
 dependencies: []
 path: ""
 defaultUsername: ""
