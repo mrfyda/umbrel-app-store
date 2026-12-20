@@ -1,0 +1,41 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: mrfyda-fredy_server_1
+      APP_PORT: 9998
+      # The browser UI works behind Umbrel's login, but three token-addressed
+      # protocol paths cannot carry an Umbrel session cookie and would be
+      # unusable if gated: RSS feeds opened by feed readers, and the MCP endpoint
+      # plus its OAuth discovery/registration/token routes for MCP clients.
+      # Each enforces its own token or OAuth credential, so whitelisting them
+      # does not expose anything unauthenticated.
+      PROXY_AUTH_WHITELIST: "/api/feed/*,/api/mcp,/.well-known/*,/api/oauth/*"
+
+  # ============================================================================
+  # Fredy — real estate finder
+  # ============================================================================
+  server:
+    # Pin the multi-arch index digest for upstream 32.2.0.
+    image: ghcr.io/orangecoding/fredy:32.2.0@sha256:43b96b96f1a547c888e400f9c78abb79a2aa4be6372fc8750ab7c09a4074f804
+    restart: on-failure
+
+    volumes:
+      # conf/config.json (where the SQLite path or the PostgreSQL connection
+      # lives; created on first start) — keep it with the data it points at.
+      - ${APP_DATA_DIR}/data/conf:/conf
+      # SQLite database listings.db, uploaded listing documents, and the
+      # notification feed. This is the backup.
+      - ${APP_DATA_DIR}/data/db:/db
+
+    # No user: key. The image starts as root so its entrypoint can fix ownership
+    # of /db and /conf, then drops privileges to its node user (uid 1000) before
+    # starting Fredy. Running as uid 1000 directly would skip that repair and
+    # fail when the bind mounts are not writable.
+    environment:
+      TZ: ${TZ:-UTC}
+
+    # Upstream's own compose caps Fredy at 1G to keep a runaway Chromium process
+    # from taking the host down. Chromium is spawned per scrape and closed again.
+    mem_limit: 1g

@@ -1,0 +1,52 @@
+manifestVersion: 1.1
+id: mrfyda-fredy
+category: automation
+name: Fredy
+version: "32.2.0"
+tagline: Watch European real estate portals and get new listings first
+icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-fredy/icon.svg
+port: 9998
+description: >-
+  Paste a search URL from ImmoScout24, Immowelt, Kleinanzeigen, Funda, idealista
+  or one of the other 32 portals Fredy watches, and it checks that search on a
+  schedule and sends every new listing to Telegram, Slack, email, ntfy, Discord,
+  Gotify, Pushover, Apprise, an RSS feed, a webhook or browser notifications.
+  Duplicates across providers arrive once, and listings you have already seen
+  never come back.
+
+
+  Besides the searches themselves, Fredy filters by blacklist terms and excluded
+  districts, measures real travel times from your address, checks listings
+  against your income and savings for renting or buying, and flags the signals
+  of rental scams. The web UI is available in six languages.
+
+
+  Sign in with admin and admin, then change that password immediately. Under
+  Administration → System, set Base URL to the address you use to open Fredy
+  (the URL from Umbrel's app page) so the "Open in Fredy" links in
+  notifications lead back here. Data is stored in SQLite in the app's data
+  folder; you can switch to PostgreSQL 14 or newer under Administration →
+  Database if you prefer.
+
+
+  ⚠️ The web interface keeps Umbrel's login in front of it, but Fredy's RSS
+  feed URLs and its MCP endpoints bypass Umbrel's login so feed readers and MCP
+  clients can connect. Those paths are protected by their own tokens and are
+  otherwise unauthenticated — treat the tokens like passwords.
+developer: Christian Kellner
+website: https://fredy.living/
+submitter: mrfyda
+submission: https://github.com/mrfyda/umbrel-app-store
+repo: https://github.com/orangecoding/fredy
+support: https://github.com/orangecoding/fredy/issues
+gallery: []
+releaseNotes: >-
+  First packaging of upstream 32.2.0, running the multi-arch image with SQLite
+  in the app's data folder. This upstream release adds PostgreSQL alongside
+  SQLite: an assistant under Administration → Database checks the target, copies
+  the data while Fredy keeps running, compares row counts and switches over
+  without a restart, and moving back to SQLite works the same way.
+dependencies: []
+path: ""
+defaultUsername: "admin"
+defaultPassword: "admin"
