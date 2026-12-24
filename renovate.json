@@ -9,6 +9,8 @@
   "labels": ["dependencies"],
   "pinDigests": true,
   "rebaseWhen": "behind-base-branch",
+  "automerge": true,
+  "platformAutomerge": true,
   "separateMinorPatch": true,
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
