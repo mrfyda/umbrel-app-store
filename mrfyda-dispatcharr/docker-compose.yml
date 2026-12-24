@@ -30,10 +30,9 @@ services:
   # effectively host root. It is why the official Umbrel App Store forbids this
   # and why this app lives in a personal store instead.
   lazytainer:
-    # sha-53bb16a is upstream v2.0.31; the tagged images are multi-arch, the
-    # release-numbered one (2.0.31) is an amd64-only manifest, so the commit tag
-    # is what to pin.
-    image: ghcr.io/vmorganp/lazytainer:sha-53bb16a@sha256:ee0189e5435fb4294cb70c2f98e29910fe571f2c20e0513be7556e157964a447
+    # sha-a86be5d is upstream v2.1.3; the release-numbered tags are amd64-only
+    # manifests, so the multi-arch commit tag is what to pin.
+    image: ghcr.io/vmorganp/lazytainer:sha-a86be5d@sha256:d8e64e2e1c4546994429ae1c06436e82b068c847a449a5eb5720f5b28d22cb67
     restart: on-failure
     volumes:
       # Under Portainer this was /data/docker.sock, because Portainer's own
@@ -161,7 +160,7 @@ services:
   # Dispatcharr — all-in-one
   # ============================================================================
   server:
-    image: ghcr.io/dispatcharr/dispatcharr:0.34.1-20261123225155@sha256:71ba4fab7a756e5b454c42b82d7196981adaf70626bcbaff0d517d60da4c27a7
+    image: ghcr.io/dispatcharr/dispatcharr:0.35.1-20261224002827@sha256:b174e16016c567df2bc3ff7347a47db18d49f29878f08ad6981cb928efc95a16
     restart: on-failure
 
     # Shares Lazytainer's network namespace, so Lazytainer sees every packet
@@ -172,6 +171,12 @@ services:
     depends_on:
       - lazytainer
       - valkey
+
+    # Upstream 0.35.1 sets this for Postgres in its official all-in-one compose
+    # file: Docker's 64 MB default can fail with "could not resize shared memory
+    # segment", and the AIO startup logs a warning while /dev/shm is at 64 MB or
+    # less.
+    shm_size: 256mb
 
     labels:
       - "lazytainer.group=dispatcharr"
