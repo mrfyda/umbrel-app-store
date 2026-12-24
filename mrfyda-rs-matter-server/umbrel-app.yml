@@ -3,7 +3,7 @@ id: mrfyda-rs-matter-server
 category: automation
 name: rs-matter-server
 # renovate: datasource=docker depName=ghcr.io/mrfyda/rs-matter-server
-version: "0.1.7"
+version: "0.1.14"
 tagline: A Matter controller server in Rust
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-rs-matter-server/icon.svg
 port: 5580
