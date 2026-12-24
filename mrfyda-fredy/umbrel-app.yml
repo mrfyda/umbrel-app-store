@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-fredy
 category: automation
 name: Fredy
-version: "32.2.0"
+version: "32.3.0"
 tagline: Watch European real estate portals and get new listings first
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-fredy/icon.svg
 port: 9998
@@ -41,11 +41,10 @@ repo: https://github.com/orangecoding/fredy
 support: https://github.com/orangecoding/fredy/issues
 gallery: []
 releaseNotes: >-
-  First packaging of upstream 32.2.0, running the multi-arch image with SQLite
-  in the app's data folder. This upstream release adds PostgreSQL alongside
-  SQLite: an assistant under Administration → Database checks the target, copies
-  the data while Fredy keeps running, compares row counts and switches over
-  without a restart, and moving back to SQLite works the same way.
+  Upstream 32.3.0. Fredy's build moves from yarn to pnpm; the upstream breaking
+  change applies only to running from source, and the Docker image installs and
+  runs as before. Test runs are faster and quieter, and three packages Fredy
+  imported without declaring are now listed in package.json.
 dependencies: []
 path: ""
 defaultUsername: "admin"
