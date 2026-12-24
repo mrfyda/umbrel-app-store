@@ -18,6 +18,16 @@ configuration in `docker-compose.yml`, and artwork beside the manifest.
   releases a new version. Umbrel compares manifest versions as strings for
   update availability, so reusing an installed version will strand the fix.
 - Pin container images by digest when the upstream registry provides one.
+- Wire every app into Renovate. Compose images are discovered automatically, but
+  put `# renovate: datasource=docker depName=<image>` directly above `version:`
+  in `umbrel-app.yml` so Renovate can bump the manifest version with the primary
+  image, and add a `commitMessageTopic` packageRule in `renovate.json` for every
+  image repository the app uses. Tags that are not plain semver need
+  `versioning`/`extractVersion` packageRules; tags Renovate cannot map, like a
+  Lazytainer `sha-<commit>` pin, get an `enabled: false` rule and are bumped by
+  hand. Renovate updates the image tag/digest and, for the primary image, the
+  manifest version, but never `releaseNotes`; write those in the PR. A
+  sidecar-only update needs a manual packaging-suffix bump or validation fails.
 - Preserve security warnings for Docker socket mounts, offline authentication,
   public ports, and host networking.
 
@@ -31,9 +41,9 @@ cutting a new release; do not carry forward a cumulative changelog.
 
 ## Validation
 
-Before handoff, inspect `git diff`, validate YAML, check that every manifest
-icon URL points at a tracked SVG file, and verify Compose references only files
-that remain in the app directory. For umbrelOS 2.0 apps, put user-editable
+Before handoff, run `.github/scripts/validate_apps.py`, inspect `git diff`,
+validate YAML, check that every manifest icon URL points at a tracked SVG file,
+and verify Compose references only files that remain in the app directory. For umbrelOS 2.0 apps, put user-editable
 configuration in manifest `environment` settings (or service-specific 2.0
 Advanced settings when two services need the same variable name) and remove
 obsolete 1.x file fallbacks.
