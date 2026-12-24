@@ -21,17 +21,17 @@ services:
   # download queues, retention sweeps — so a container that stops when nobody
   # has the web UI open would do nothing at all.
   server:
-    # 2026.11.3, SQLite variant. The `-postgres` tag is the same application
+    # 2026.12.1, SQLite variant. The `-postgres` tag is the same application
     # against PostgreSQL 18, which buys nothing here: it is another container,
     # another volume and another backup to keep, for a library that a single
     # Umbrel host serves to one household. The image creates its schema and
     # migrates on start either way.
-    image: ghcr.io/thebadfella/pinchflat-ngx:2026.11.3@sha256:1836ed78d46ea99755316e2cf9e5c401af04431e6fbbac779171ae397f5db717
+    image: ghcr.io/thebadfella/pinchflat-ngx:2026.12.1@sha256:173086af1891a95eedc2b3422f3111c633b84a4086b3cdc2795a9be05631afc1
     restart: unless-stopped
 
     volumes:
       # SQLite database, logs, cookies.txt, yt-dlp plugins and the session key
-      # that 2026.11.3 generates on first start into /config/.secret_key_base.
+      # that the image generates on first start into /config/.secret_key_base.
       # That hidden file is a secret and it is what keeps browser sessions
       # valid across restarts, so this directory is the backup.
       #
@@ -48,8 +48,8 @@ services:
       TZ: ${TZ:-UTC}
 
       # The image starts as root and drops to this pair before migrations and
-      # the application run (new in 2026.11.3). Without it everything lands in
-      # /downloads owned by root, and the media server scanning that tree as
+      # the application run (introduced in 2026.11.3). Without it everything
+      # lands in /downloads owned by root, and the media server scanning that tree as
       # uid 1000 cannot read it. 1000:1000 is what Umbrel owns app data as and
       # what every other app in this store writes as.
       #

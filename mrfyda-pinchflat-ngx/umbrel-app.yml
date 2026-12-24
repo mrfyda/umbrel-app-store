@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-pinchflat-ngx
 category: media
 name: Pinchflat-ngx
-version: "2026.11.3"
+version: "2026.12.1"
 tagline: Download YouTube channels and playlists into your own library
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-pinchflat-ngx/icon.svg
 port: 8945
@@ -64,20 +64,20 @@ repo: https://github.com/TheBadFella/Pinchflat-NGX
 support: https://github.com/TheBadFella/Pinchflat-NGX/issues
 gallery: []
 releaseNotes: >-
-  First packaging of upstream 2026.11.3, running the SQLite image. Sources is
-  rebuilt around a poster grid with inline status, frequency, retention and
-  cutoff controls, global search arrives on Ctrl/Cmd+K, and Active Tasks, Job
-  Queue and System Health move to a new Activity page. Long settings forms
-  gain section navigation and a setting filter.
+  Upstream 2026.12.1, a security hotfix for 2026.12.0 and earlier: media URLs
+  stay separate from downloader options, and an uploaded or pasted shared
+  cookies file is validated when saved, keeping the previous file if an import
+  fails. It also brings the 2026.12.0 changes: relinking moved files, offline
+  archive sources from local media and yt-dlp sidecars, Media Watch comparison
+  and restore of saved originals, description filters, Cookie Health and
+  SponsorBlock sync reports, and environment variables for scheduling quality
+  checks, Discovery scans and SQLite compaction.
 
 
-  Downloads gain ordered video and audio codec preferences, per-source rolling
-  cutoffs, keep-newest limits, per-source SponsorBlock categories, a title
-  filter builder, and scoped yt-dlp options on profiles, sources and single
-  videos. Containers now support non-root startup through PUID/PGID, which
-  this app sets to 1000:1000 so the media servers can read what it writes. New
-  sources start with members-only downloads off, since those usually fail
-  without cookies.
+  The container runs database migrations at start. Back up the config and
+  database before updating; rolling back requires restoring the matching
+  backup. Existing media profiles follow the global codec order until a
+  profile override is enabled.
 dependencies: []
 path: ""
 defaultUsername: ""
