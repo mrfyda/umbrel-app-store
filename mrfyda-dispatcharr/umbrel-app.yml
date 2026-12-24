@@ -2,7 +2,8 @@ manifestVersion: 1.1
 id: mrfyda-dispatcharr
 category: media
 name: Dispatcharr
-version: "0.35.1"
+# renovate: datasource=docker depName=ghcr.io/dispatcharr/dispatcharr
+version: "0.35.1a"
 tagline: Manage IPTV streams, EPG data and VOD in one place
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-dispatcharr/icon.svg
 port: 9191
@@ -63,8 +64,9 @@ releaseNotes: >-
 
   Upstream now expects 256 MB of shared memory for Postgres in the all-in-one
   container so it cannot fail on Docker's 64 MB default. This packaging adds
-  shm_size: 256mb to the app container to match. The Valkey sidecar is
-  unchanged at 9.2.2.
+  shm_size: 256mb to the app container to match. The image pin now follows
+  upstream's plain 0.35.1 release tag instead of a timestamped build tag. The
+  Valkey sidecar is unchanged at 9.2.2.
 dependencies: []
 path: ""
 defaultUsername: ""

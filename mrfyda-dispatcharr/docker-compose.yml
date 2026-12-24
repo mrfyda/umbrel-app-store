@@ -160,7 +160,7 @@ services:
   # Dispatcharr — all-in-one
   # ============================================================================
   server:
-    image: ghcr.io/dispatcharr/dispatcharr:0.35.1-20261224002827@sha256:b174e16016c567df2bc3ff7347a47db18d49f29878f08ad6981cb928efc95a16
+    image: ghcr.io/dispatcharr/dispatcharr:0.35.1@sha256:0885574e929b77e7b7d2f5ab9715b0b731dc84757411a9543aeb6acef35673f5
     restart: on-failure
 
     # Shares Lazytainer's network namespace, so Lazytainer sees every packet

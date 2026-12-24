@@ -2,6 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-minecraft
 category: games
 name: Minecraft
+# renovate: datasource=docker depName=itzg/minecraft-server
 version: "2026.12.1"
 tagline: A Fabric Minecraft server that sleeps when nobody is playing
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-minecraft/icon.svg

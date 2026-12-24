@@ -2,6 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-karaoke-eternal
 category: media
 name: Karaoke Eternal
+# renovate: datasource=docker depName=radrootllc/karaoke-eternal
 version: "2.1.0b"
 tagline: Host karaoke parties where everyone queues songs from their phone
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-karaoke-eternal/icon.svg

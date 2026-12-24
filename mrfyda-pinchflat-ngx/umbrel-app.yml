@@ -2,6 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-pinchflat-ngx
 category: media
 name: Pinchflat-ngx
+# renovate: datasource=docker depName=ghcr.io/thebadfella/pinchflat-ngx
 version: "2026.12.1"
 tagline: Download YouTube channels and playlists into your own library
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-pinchflat-ngx/icon.svg

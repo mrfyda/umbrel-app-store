@@ -1,0 +1,107 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommitsDisabled"
+  ],
+  "timezone": "Europe/Lisbon",
+  "labels": ["dependencies"],
+  "pinDigests": true,
+  "rebaseWhen": "behind-base-branch",
+  "separateMinorPatch": true,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)umbrel-app\\.yml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s*\\nversion:\\s*\"(?<currentValue>\\d+(?:\\.\\d+)*)[a-z]?\""
+      ],
+      "autoReplaceStringTemplate": "# renovate: datasource={{{datasource}}} depName={{{depName}}}\nversion: \"{{{newValue}}}\"",
+      "versioningTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": ["docker"],
+      "commitMessageExtra": "to {{{newValue}}}"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "commitMessageExtra": "digest to {{{newDigestShort}}}",
+      "schedule": ["* 0-5 1 * *"],
+      "updateNotScheduled": false
+    },
+    {
+      "matchPackageNames": ["ghcr.io/dispatcharr/dispatcharr"],
+      "commitMessageTopic": "Dispatcharr"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/orangecoding/fredy"],
+      "commitMessageTopic": "Fredy"
+    },
+    {
+      "matchPackageNames": ["radrootllc/karaoke-eternal"],
+      "commitMessageTopic": "Karaoke Eternal"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/orbitmpgh/maki"],
+      "commitMessageTopic": "Maki"
+    },
+    {
+      "matchPackageNames": ["itzg/minecraft-server"],
+      "commitMessageTopic": "Minecraft server"
+    },
+    {
+      "matchPackageNames": ["itzg/minecraft-server"],
+      "matchManagers": ["docker-compose"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-java25$"
+    },
+    {
+      "matchPackageNames": ["itzg/minecraft-server"],
+      "matchManagers": ["custom.regex"],
+      "extractVersion": "^(?<version>\\d+\\.\\d+\\.\\d+)-java25$"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/joesturge/lazymc-docker-proxy"],
+      "commitMessageTopic": "Lazymc proxy"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/thebadfella/pinchflat-ngx"],
+      "commitMessageTopic": "Pinchflat-ngx"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/mrfyda/rs-matter-server"],
+      "commitMessageTopic": "rs-matter-server"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/gesellix/go-trmnl"],
+      "commitMessageTopic": "TRMNL"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/usetrmnl/trmnl-ha-aarch64"],
+      "commitMessageTopic": "TRMNL screenshotter"
+    },
+    {
+      "matchPackageNames": ["curlimages/curl"],
+      "commitMessageTopic": "curl sidecar"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/mrfyda/trmnl-joan-bridge"],
+      "commitMessageTopic": "Joan bridge"
+    },
+    {
+      "matchPackageNames": ["valkey/valkey"],
+      "commitMessageTopic": "Valkey sidecar",
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-alpine$"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/vmorganp/lazytainer"],
+      "commitMessageTopic": "Lazytainer sidecar",
+      "enabled": false
+    }
+  ]
+}
