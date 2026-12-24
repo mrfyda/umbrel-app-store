@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-karaoke-eternal
 category: media
 name: Karaoke Eternal
-version: "2.1.0a"
+version: "2.1.0b"
 tagline: Host karaoke parties where everyone queues songs from their phone
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-karaoke-eternal/icon.svg
 port: 8090
@@ -61,14 +61,11 @@ support: https://github.com/bhj/KaraokeEternal/issues
 gallery: []
 releaseNotes: >-
   Packaging update; Karaoke Eternal itself is unchanged at 2.1.0. The Lazytainer
-  sidecar moves to 2.0.31, which picks up golang.org/x/net 0.37 to 0.55 and an
-  OpenTelemetry bump.
-
-
-  Upstream's 2.1.0 adds song provider support, pitch shifting, and ReplayGain
-  analysis for tracks without ReplayGain tags. Media scans now skip files that
-  have not changed, and the release fixes a preference-validation privilege
-  escalation and queue corruption when files disappear during an active scan.
+  sidecar moves to 2.1.3, which adds an opt-in loading page and web wake
+  trigger (neither is used here; this app still wakes on packet counts), fixes
+  the packet-history window being reset against zero, and bumps its Docker SDK
+  dependencies. The sidecar's Docker socket access and sleep behavior are
+  unchanged.
 dependencies: []
 path: ""
 defaultUsername: ""
