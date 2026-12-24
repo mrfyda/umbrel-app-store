@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-maki
 category: media
 name: Maki
-version: "0.40.0"
+version: "0.41.0"
 tagline: Track manga series and collect chapters
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-maki/icon.svg
 port: 8990
@@ -26,23 +26,14 @@ repo: https://github.com/OrbitMPGH/Maki
 support: https://github.com/OrbitMPGH/Maki/issues
 gallery: []
 releaseNotes: >-
-  Upstream 0.40.0, which also brings the 0.39.0 changes. Server upscaling setup
-  measures the host and picks the models for it, and a new Maki 2x model
-  replaces both 2x and 2x HQ. Aggregator watermarks can be removed as pages are
-  served, chapter numbers and volumes can be edited by hand, Chinese libraries
-  import under either script, and chapter titles can be formatted for Komga,
-  OPDS and ComicInfo.xml. A Discover series card now ends with a trail of
-  series to hop to, and Settings gains an accessibility card and a log viewer.
-  Maki uses noticeably less memory and loads pages faster.
-
-
-  Before upgrading: Maki 2x HQ is gone, and pages already upscaled with a
-  server model are made again the next time they are read. On x86_64 the image
-  now carries OpenVINO and is about 143 MB larger; arm64 is unchanged. Adaptive
-  scrolling in Continuous mode is turned on once for every reader. Live updates
-  now refuse pages opened from other sites, so a reverse proxy in front of Maki
-  must pass the original Host header — nginx needs proxy_set_header Host
-  $http_host — or live updates stop working.
+  Upstream 0.41.0. Discover Weekly suggests up to five new series each Monday
+  with the reason for each pick; the series Progress card gains a chapter map
+  and a Last pages list; deletes ask first and most other removals offer Undo;
+  and phone layouts are fixed across tables, grids and the reader. Imports,
+  relinks, renames, upgrades and torrents get a long list of file-safety fixes,
+  and Settings shows release notes when an update is available. Maki no longer
+  leaves the whole MangaBaka database in the system file cache and checks for
+  6 GB free before downloading it.
 dependencies:
   - transmission
   - prowlarr
