@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: mrfyda-minecraft
 category: games
 name: Minecraft
-version: "2026.12.0a"
+version: "2026.12.1"
 tagline: A Fabric Minecraft server that sleeps when nobody is playing
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-minecraft/icon.svg
 port: 25565
@@ -40,11 +40,14 @@ repo: https://github.com/itzg/docker-minecraft-server
 support: https://github.com/itzg/docker-minecraft-server/issues
 gallery: []
 releaseNotes: >-
-  Packaging update; the Minecraft server image is unchanged at 2026.12.0. The
-  Lazymc proxy now follows upstream's release tag, v2.8.0, instead of latest,
-  which is the same image by digest: nothing is downloaded again and the proxy
-  behaves as before. What changes is that the pin names a build that can be
-  compared, so a later update is a decision rather than a surprise.
+  Upstream 2026.12.1 adds support for the new Minecraft 26.4 server properties,
+  WEBHOOK_URL lifecycle events, IGNORE_FAILED_UPGRADES for Modrinth projects,
+  and a hardened mc-health shim. Lazymc stays at v2.8.0.
+
+
+  Lazymc now starts after the Minecraft container so its startup cleanup
+  reliably stops a server Compose brought up, instead of racing it and leaving
+  the server awake with no idle timer armed.
 dependencies: []
 path: ""
 defaultUsername: ""
