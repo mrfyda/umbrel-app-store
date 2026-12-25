@@ -3,7 +3,7 @@ id: mrfyda-maki
 category: media
 name: Maki
 # renovate: datasource=docker depName=ghcr.io/orbitmpgh/maki
-version: "0.41.0"
+version: "0.42.0"
 tagline: Track manga series and collect chapters
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-maki/icon.svg
 port: 8990
