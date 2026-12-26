@@ -3,7 +3,7 @@ id: mrfyda-fredy
 category: automation
 name: Fredy
 # renovate: datasource=docker depName=ghcr.io/orangecoding/fredy
-version: "32.3.0"
+version: "32.3.1"
 tagline: Watch European real estate portals and get new listings first
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-fredy/icon.svg
 port: 9998
