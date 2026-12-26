@@ -137,7 +137,7 @@ services:
     # multi-arch manifest, so this tag is literally the aarch64 build and this
     # app will not install on an Intel or AMD Umbrel host. Swap the aarch64 in
     # the repository name below for amd64 there.
-    image: ghcr.io/usetrmnl/trmnl-ha-aarch64:0.16.1@sha256:4a110e46166ae5046e1527bfc13ac9a726c2b105b286e6f0020f3108f2b0256f
+    image: ghcr.io/usetrmnl/trmnl-ha-aarch64:0.16.2@sha256:1349b8c241df6810b07f4ede3321504709319a2fe0a67ad29b6ab2474eab1e94
     restart: on-failure
 
     ports:
