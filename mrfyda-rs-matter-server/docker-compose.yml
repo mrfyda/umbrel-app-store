@@ -8,7 +8,7 @@ services:
     # Pinned to a released version and its index digest, the way the official
     # app store pins its images: the tag says which release this is, the digest
     # makes it the exact one that was tested here.
-    image: ghcr.io/mrfyda/rs-matter-server:0.1.16@sha256:7ec471910ff432b6b9806fb5e8aa894cd5135802c59725d1289584533c67fd59
+    image: ghcr.io/mrfyda/rs-matter-server:0.1.17@sha256:10e9a211e0290e8f811d4ac916b0a8abd2256d0224a5f60d923a18ef002e8c42
     restart: on-failure
     stop_grace_period: 1m
 
