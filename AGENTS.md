@@ -27,7 +27,9 @@ configuration in `docker-compose.yml`, and artwork beside the manifest.
   Lazytainer `sha-<commit>` pin, get an `enabled: false` rule and are bumped by
   hand. Renovate updates the image tag/digest and, for the primary image, the
   manifest version, but never `releaseNotes`; write those in the PR. A
-  sidecar-only update needs a manual packaging-suffix bump or validation fails.
+  sidecar-only update gets its packaging-suffix bump pushed automatically by the
+  fix-packaging-bump workflow on Renovate PRs; hand edits still need a manual
+  bump or validation fails.
 - Preserve security warnings for Docker socket mounts, offline authentication,
   public ports, and host networking.
 
