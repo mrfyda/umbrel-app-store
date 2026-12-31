@@ -1,0 +1,96 @@
+manifestVersion: 1.1
+id: mrfyda-wondermoney
+category: finance
+name: WonderMoney
+# renovate: datasource=docker depName=ghcr.io/wondermoney/wondermoney-aio
+version: "1.48.0"
+tagline: Household finance with bank sync, investments and net worth in one place
+icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-wondermoney/icon.svg
+port: 3080
+description: >-
+  Self-hosted personal finance for Portugal and Europe: bank accounts, budgets,
+  goals, investments and net worth in one place. Bank accounts sync read-only
+  through Enable Banking (PSD2), covering most Portuguese banks — CGD, Millennium
+  BCP, Santander Totta, BPI, novobanco, ActivoBank, Crédito Agrícola, Montepio,
+  Revolut — and many across Europe. The setup wizard walks you through creating
+  a free Enable Banking application of your own: choose Production, then
+  "Activate by linking accounts". Savings and remunerated accounts sync if your
+  bank shares them; term deposits and accounts the bank does not expose can be
+  added manually and still count in budgets and net worth.
+
+
+  Portfolio: record holdings and transactions or import broker CSVs (Trading
+  212, Coinbase, generic), with prices refreshed on weekdays; Certificados de
+  Aforro, PPR/life insurance, property and vehicles sit beside stocks and ETFs.
+  Budgets use envelopes, and net worth history ties it together. The interface
+  comes in Portuguese, English, Spanish and Italian, and the iOS/Android app can
+  pair with this server from Settings → Security via QR code.
+
+
+  Open the app and create the first account, which becomes the instance owner,
+  then add accounts. Optional SMTP email, AI features (any OpenAI-compatible
+  endpoint) and market-data keys go under this service's Advanced settings.
+
+
+  ⚠️ Umbrel's login is disabled in front of this app because WonderMoney has
+  its own multi-user accounts, roles and 2FA, and the mobile app cannot pass
+  Umbrel's login. Sign-up defaults to open until you set it to invite or closed
+  in the app's settings. Keep it on your LAN or tailnet and do not expose it
+  publicly.
+
+
+  ⚠️ Enable Banking and the mobile app need HTTPS: set App URL to an HTTPS
+  address that reaches this app (reverse proxy or Tailscale Serve) before
+  linking banks. Everything else works on the default http://umbrel.local:3080.
+
+
+  ⚠️ Uses about 2 GB of free memory (Postgres, file storage, API, worker, web
+  app and Caddy run inside one container). Back up the app's data folder,
+  including secrets.env — without it a restored database cannot decrypt stored
+  bank credentials.
+developer: WonderMoney
+website: https://wonder.money
+submitter: mrfyda
+submission: https://github.com/mrfyda/umbrel-app-store
+repo: https://github.com/wondermoney/wondermoney
+support: https://github.com/wondermoney/wondermoney/issues
+gallery: []
+releaseNotes: >-
+  Initial packaging of WonderMoney 1.48.0.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+environment:
+  - name: APP_URL
+    services: [server]
+    default: http://umbrel.local:3080
+    note: >-
+      The exact address you open WonderMoney on, with no trailing path. Auth
+      redirects, email links, mobile-app pairing and the Enable Banking callback
+      are built from it. Enable Banking only accepts an https callback, so
+      change this to your HTTPS reverse-proxy or Tailscale Serve address before
+      linking banks.
+  - name: INSTANCE_NAME
+    services: [server]
+    default: WonderMoney
+    note: >-
+      Shown in the app, in email subject lines and as the label in authenticator
+      apps.
+  - name: SIGNUP_MODE
+    services: [server]
+    default: "open"
+    options: ["open", "invite", "closed"]
+    note: >-
+      open: anyone who can reach the server can create their own household.
+      invite: only invited people can join (invites go by email, so configure
+      SMTP under Advanced settings first). closed: nobody can sign up. The
+      first account on a new instance always signs up and becomes the owner.
+  - name: TRUSTED_PROXIES
+    services: [server]
+    default: 10.21.0.0/16
+    note: >-
+      Comma-separated addresses or CIDRs whose X-Forwarded-For is trusted for
+      sign-in rate limits. The default is Umbrel's app network, whose proxy is
+      always in front of this container; append your own reverse proxy's
+      address or CIDR if you put another one in front of Umbrel.

@@ -1,0 +1,84 @@
+version: "3.7"
+
+# ==============================================================================
+# WonderMoney all-in-one image
+# ==============================================================================
+#
+# One container holds everything WonderMoney needs: Postgres 16, SeaweedFS for
+# uploaded files and receipts, the API and its worker, the Next.js web app and
+# an internal Caddy that fronts them on port 3000. Upstream also ships a
+# multi-service Compose file for a dedicated host; the all-in-one image is the
+# one upstream builds for NAS app stores, and the only one this store needs.
+#
+# Published for amd64 and arm64 as one manifest list, so it installs on both
+# Intel/AMD and arm64 Umbrels.
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: mrfyda-wondermoney_server_1
+      APP_PORT: 3000
+      # Umbrel's login is turned off because WonderMoney brings its own
+      # multi-user auth: the first account becomes the household owner, others
+      # are invited, and each has a role and optional TOTP 2FA. Behind Umbrel's
+      # login the mobile app could not reach /v1/* (it only knows WonderMoney
+      # accounts, not the Umbrel password), and household members would share
+      # one gate before reaching their own logins. Keep the app on the LAN or
+      # tailnet and do not forward this port to the internet.
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    # Pin the multi-arch index digest for upstream 1.48.0.
+    image: ghcr.io/wondermoney/wondermoney-aio:1.48.0@sha256:2f2da519e8cd88a83203055b3d5ef16c8662f96093428e85f48f9bf7ec1190e5
+    restart: on-failure
+
+    # The entrypoint traps SIGTERM and lets the web, worker and API drain for
+    # 5 s, then sends Postgres SIGINT for its fast shutdown. Docker's default
+    # 10 s can cut that short on a slow SD card and leave Postgres recovering
+    # on the next start; upstream's Unraid template sets --stop-timeout=30 and
+    # this is the Compose equivalent.
+    stop_grace_period: 30s
+
+    volumes:
+      # The whole instance: Postgres data, uploaded files and secrets.env. Back
+      # this folder up. The generated CREDENTIAL_ENCRYPTION_KEY_V1 in
+      # secrets.env decrypts stored Enable Banking keys: a restored database
+      # without it cannot read bank credentials (they would have to be linked
+      # again).
+      - ${APP_DATA_DIR}/data/config:/config
+
+    # No user: key. The image starts as root so the entrypoint can create the
+    # requested user, fix ownership of /config and drop to PUID:PGID before
+    # starting Postgres, storage, the API, the worker, the web app and Caddy.
+    environment:
+      TZ: ${TZ:-UTC}
+
+      # Must be the exact address the app is opened on, with no trailing path:
+      # auth redirects, email links and the Open Banking callback are built
+      # from it. Enable Banking (PSD2) only accepts an https callback, so set
+      # this to your HTTPS reverse-proxy or Tailscale Serve address before
+      # linking banks; the mobile app also expects HTTPS in practice. The
+      # default matches Umbrel's local address on this app's manifest port.
+      APP_URL: ${APP_URL:-http://${DEVICE_DOMAIN_NAME}:3080}
+
+      # Shown in the app, email and authenticator apps.
+      INSTANCE_NAME: ${INSTANCE_NAME:-WonderMoney}
+
+      # open: anyone who can reach the server can create an account (in their
+      # own household). invite: only invited people can join. closed: nobody.
+      # The first account on a new instance always signs up and owns it.
+      SIGNUP_MODE: ${SIGNUP_MODE:-open}
+
+      # Umbrel's app_proxy is always in front of this container on the app
+      # network (gateway 10.21.0.1/16). Trusting that network lets the API read
+      # the visitor address from X-Forwarded-For for its sign-in rate limits
+      # instead of counting every visitor as the proxy. Add your own reverse
+      # proxy's address or CIDR here too if you put one in front of Umbrel.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-10.21.0.0/16}
+
+      # Match Umbrel's APP_DATA_DIR ownership instead of upstream's Unraid
+      # default (99:100). Postgres refuses to run as root, so PUID must not be
+      # 0; the entrypoint creates or reuses these ids and runs every process as
+      # them.
+      PUID: "1000"
+      PGID: "1000"

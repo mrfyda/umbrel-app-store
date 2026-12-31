@@ -27,6 +27,9 @@ repository's URL.
   into your own library. ([source](https://github.com/TheBadFella/Pinchflat-NGX))
 - **Fredy** — watch European real estate portals and get notified about new
   listings. ([source](https://github.com/orangecoding/fredy))
+- **WonderMoney** — household finance: read-only bank sync, budgets,
+  investments and net worth in one place.
+  ([source](https://github.com/wondermoney/wondermoney))
 
 ## A note on sleeping apps
 

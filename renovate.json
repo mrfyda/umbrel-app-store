@@ -45,6 +45,10 @@
       "commitMessageTopic": "Fredy"
     },
     {
+      "matchPackageNames": ["ghcr.io/wondermoney/wondermoney-aio"],
+      "commitMessageTopic": "WonderMoney"
+    },
+    {
       "matchPackageNames": ["radrootllc/karaoke-eternal"],
       "commitMessageTopic": "Karaoke Eternal"
     },
