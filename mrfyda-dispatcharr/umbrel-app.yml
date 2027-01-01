@@ -3,7 +3,7 @@ id: mrfyda-dispatcharr
 category: media
 name: Dispatcharr
 # renovate: datasource=docker depName=ghcr.io/dispatcharr/dispatcharr
-version: "0.35.1a"
+version: "0.35.1b"
 tagline: Manage IPTV streams, EPG data and VOD in one place
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-dispatcharr/icon.svg
 port: 9191
