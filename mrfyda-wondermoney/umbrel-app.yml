@@ -3,7 +3,7 @@ id: mrfyda-wondermoney
 category: finance
 name: WonderMoney
 # renovate: datasource=docker depName=ghcr.io/wondermoney/wondermoney-aio
-version: "1.51.0"
+version: "1.51.2"
 tagline: Household finance with bank sync, investments and net worth in one place
 icon: https://raw.githubusercontent.com/mrfyda/umbrel-app-store/main/mrfyda-wondermoney/icon.svg
 port: 3080
