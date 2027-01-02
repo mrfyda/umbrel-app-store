@@ -29,7 +29,7 @@ services:
 
   server:
     # Pin the multi-arch index digest for upstream 1.48.0.
-    image: ghcr.io/wondermoney/wondermoney-aio:1.50.0@sha256:950b48064668261d82f3e58114bdd9267317754e5ae98f669a4edbf825d2089e
+    image: ghcr.io/wondermoney/wondermoney-aio:1.51.0@sha256:fd8d538e1f7ea733b411ce5715b1c90568b58031a33d92024a4441efe497ad3f
     restart: on-failure
 
     # The entrypoint traps SIGTERM and lets the web, worker and API drain for
